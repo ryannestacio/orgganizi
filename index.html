@@ -50,25 +50,8 @@
       href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Aplica o tema escuro/claro imediatamente antes do React carregar para evitar flash branco -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('orgganizi_theme_preference');
-          var systemDark =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme =
-            saved === 'dark' || saved === 'light'
-              ? saved
-              : systemDark
-              ? 'dark'
-              : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.style.colorScheme = theme;
-        } catch (e) {}
-      })();
-    </script>
+    <!-- Aplica o tema escuro/claro imediatamente antes do React carregar (arquivo externo para CSP estrita) -->
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
