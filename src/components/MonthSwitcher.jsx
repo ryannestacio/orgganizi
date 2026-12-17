@@ -1,7 +1,7 @@
 import { formatMonthYear } from '../utils/formatDate';
 import Icon from './Icon';
 
-// Navegador simples e elegante entre meses (anterior / próximo + botão "Mês atual")
+// Navegador entre meses com altura 100% fixa para não deslocar o layout ao mudar de mês
 export default function MonthSwitcher({ year, month, onChange }) {
   const now = new Date();
   const isCurrentMonth =
@@ -38,10 +38,11 @@ export default function MonthSwitcher({ year, month, onChange }) {
         {!isCurrentMonth && (
           <button
             type="button"
-            className="month-today-btn"
+            className="month-today-pill"
             onClick={handleGoToCurrentMonth}
+            title="Voltar para o mês atual"
           >
-            Voltar para o mês atual
+            <Icon name="fa-rotate-left" /> Hoje
           </button>
         )}
       </div>
