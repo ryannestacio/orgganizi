@@ -11,6 +11,7 @@ import {
 import Card from '../components/Card';
 import Input from '../components/Input';
 import Button from '../components/Button';
+import Icon from '../components/Icon';
 
 export default function Login() {
   const { user, isFirebaseConfigured } = useAuth();
@@ -74,7 +75,7 @@ export default function Login() {
           aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
           title={isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
         >
-          <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
+          <Icon name={isDark ? 'fa-sun' : 'fa-moon'} />
           <span>{isDark ? 'Claro' : 'Escuro'}</span>
         </button>
       </div>
@@ -192,7 +193,7 @@ export default function Login() {
             disabled={submitting || !isFirebaseConfigured}
           >
             <span className="google-icon" aria-hidden="true">
-              G
+              <i className="fa-brands fa-google" />
             </span>
             Entrar com o Google
           </Button>

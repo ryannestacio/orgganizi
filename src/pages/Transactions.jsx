@@ -9,6 +9,7 @@ import Input from '../components/Input';
 import Button from '../components/Button';
 import TransactionItem from '../components/TransactionItem';
 import Modal from '../components/Modal';
+import Icon from '../components/Icon';
 
 export default function Transactions() {
   const now = new Date();
@@ -177,23 +178,23 @@ export default function Transactions() {
         action={
           <div className="card-header-actions">
             {filteredTransactions.length > 0 && (
-              <Button
-                variant="outline"
-                onClick={() =>
-                  exportTransactionsToCsv(
-                    filteredTransactions,
-                    categoryMap,
-                    selectedMonth === 'all' ? 'todos-os-meses' : selectedMonth
-                  )
-                }
-                title="Baixar planilha Excel (CSV) dos lançamentos filtrados"
-              >
-                📥 Exportar Excel / CSV
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    exportTransactionsToCsv(
+                      filteredTransactions,
+                      categoryMap,
+                      selectedMonth === 'all' ? 'todos-os-meses' : selectedMonth
+                    )
+                  }
+                  title="Baixar planilha Excel (CSV) dos lançamentos filtrados"
+                >
+                  <Icon name="fa-file-csv" /> Exportar Excel / CSV
+                </Button>
+              )}
+              <Button variant="primary" onClick={handleOpenCreate}>
+                <Icon name="fa-plus" /> Novo Lançamento
               </Button>
-            )}
-            <Button variant="primary" onClick={handleOpenCreate}>
-              + Novo Lançamento
-            </Button>
           </div>
         }
       >
@@ -231,8 +232,8 @@ export default function Transactions() {
             onChange={(e) => setSelectedStatus(e.target.value)}
           >
             <option value="all">Pagos e Pendentes</option>
-            <option value="pending">⏳ Apenas Pendentes (A pagar/receber)</option>
-            <option value="paid">✓ Apenas Pagos / Recebidos</option>
+            <option value="pending">Apenas Pendentes (A pagar/receber)</option>
+            <option value="paid">Apenas Pagos / Recebidos</option>
           </Input>
 
           <Input
@@ -245,7 +246,7 @@ export default function Transactions() {
             <option value="all">Todas as categorias</option>
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>
-                {cat.icon} {cat.name}
+                {cat.name}
               </option>
             ))}
           </Input>
@@ -326,7 +327,7 @@ export default function Transactions() {
 
       <Card
         title={`Lista de Lançamentos (${filteredTransactions.length})`}
-        subtitle="Use '✓ Dar baixa' para marcar uma conta pendente como paga com 1 clique."
+        subtitle="Use 'Dar baixa' para marcar uma conta pendente como paga com 1 clique."
       >
         {error && <div className="alert alert-error">{error}</div>}
 
@@ -341,7 +342,7 @@ export default function Transactions() {
               <strong>+</strong>.
             </p>
             <Button variant="primary" onClick={handleOpenCreate}>
-              + Adicionar agora
+              <Icon name="fa-plus" /> Adicionar agora
             </Button>
           </div>
         ) : (

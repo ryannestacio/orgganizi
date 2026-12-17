@@ -1,4 +1,5 @@
 import { formatMonthYear } from '../utils/formatDate';
+import Icon from './Icon';
 
 // Navegador simples e elegante entre meses (anterior / próximo + botão "Mês atual")
 export default function MonthSwitcher({ year, month, onChange }) {
@@ -29,7 +30,7 @@ export default function MonthSwitcher({ year, month, onChange }) {
         aria-label="Mês anterior"
         title="Mês anterior"
       >
-        ← Anterior
+        <Icon name="fa-chevron-left" /> Anterior
       </button>
 
       <div className="month-current-group">
@@ -52,7 +53,7 @@ export default function MonthSwitcher({ year, month, onChange }) {
         aria-label="Próximo mês"
         title="Próximo mês"
       >
-        Próximo →
+        Próximo <Icon name="fa-chevron-right" />
       </button>
     </div>
   );

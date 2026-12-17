@@ -8,8 +8,9 @@ import {
   Tooltip,
 } from 'recharts';
 import { formatCurrency } from '../utils/formatCurrency';
+import Icon from './Icon';
 
-// Formata valores de forma compacta para o eixo vertical do gráfico (ex: R$ 2,5 mil)
+// Formata valores de forma compacta para o eixo vertical do gráfico (ex: R$ 2,5k)
 function formatCompactCurrency(value) {
   const num = Number(value) || 0;
   if (num >= 1000) {
@@ -40,7 +41,7 @@ export default function MonthlyEvolutionChart({
       if (currentMonth?.expense > 0) {
         return {
           tone: 'neutral',
-          icon: '📊',
+          icon: 'fa-chart-column',
           title: 'Primeiro mês na comparação',
           text: `Você registrou ${formatCurrency(
             currentMonth.expense
@@ -49,7 +50,7 @@ export default function MonthlyEvolutionChart({
       }
       return {
         tone: 'neutral',
-        icon: '📊',
+        icon: 'fa-chart-column',
         title: 'Comparativo com o mês anterior',
         text: 'Registre lançamentos para comparar se suas despesas subiram ou caíram.',
       };
@@ -58,7 +59,7 @@ export default function MonthlyEvolutionChart({
     if (expenseDiffPercent < 0) {
       return {
         tone: 'positive',
-        icon: '📉',
+        icon: 'fa-arrow-trend-down',
         title: `Suas despesas caíram ${Math.abs(expenseDiffPercent)}%`,
         text: `Você gastou ${formatCurrency(
           Math.abs(expenseDiffValue)
@@ -69,7 +70,7 @@ export default function MonthlyEvolutionChart({
     if (expenseDiffPercent > 0) {
       return {
         tone: 'warning',
-        icon: '📈',
+        icon: 'fa-arrow-trend-up',
         title: `Despesas subiram ${expenseDiffPercent}% vs. ${previousMonth.label}`,
         text: `Aumento de ${formatCurrency(
           expenseDiffValue
@@ -79,7 +80,7 @@ export default function MonthlyEvolutionChart({
 
     return {
       tone: 'neutral',
-      icon: '⚖️',
+      icon: 'fa-scale-balanced',
       title: 'Despesas estáveis',
       text: `Seus gastos mantiveram o mesmo patamar de ${previousMonth.label}.`,
     };
@@ -91,7 +92,7 @@ export default function MonthlyEvolutionChart({
     if (!currentMonth || currentMonth.income === 0) {
       return {
         tone: 'neutral',
-        icon: '🐷',
+        icon: 'fa-piggy-bank',
         title: 'Taxa de economia do mês',
         text: 'Adicione suas receitas do mês para descobrir quantos % da sua renda você está poupando.',
       };
@@ -101,7 +102,7 @@ export default function MonthlyEvolutionChart({
       const savedAmount = currentMonth.income - currentMonth.expense;
       return {
         tone: 'positive',
-        icon: '✨',
+        icon: 'fa-coins',
         title: `Você economizou ${savingsRate}% da sua renda`,
         text: `Sobraram ${formatCurrency(
           savedAmount
@@ -112,7 +113,7 @@ export default function MonthlyEvolutionChart({
     if (savingsRate === 0) {
       return {
         tone: 'warning',
-        icon: '⚠️',
+        icon: 'fa-triangle-exclamation',
         title: '100% da renda comprometida',
         text: 'Suas despesas empataram exatamente com as receitas deste mês.',
       };
@@ -120,7 +121,7 @@ export default function MonthlyEvolutionChart({
 
     return {
       tone: 'negative',
-      icon: '🚨',
+      icon: 'fa-circle-exclamation',
       title: `Despesas superaram a renda em ${Math.abs(savingsRate)}%`,
       text: `Faltaram ${formatCurrency(
         Math.abs(currentMonth.balance)
@@ -137,7 +138,7 @@ export default function MonthlyEvolutionChart({
       <div className="insights-grid">
         <div className={`insight-card insight-${comparisonCard.tone}`}>
           <span className="insight-icon" aria-hidden="true">
-            {comparisonCard.icon}
+            <Icon name={comparisonCard.icon} />
           </span>
           <div className="insight-body">
             <strong className="insight-title">{comparisonCard.title}</strong>
@@ -147,7 +148,7 @@ export default function MonthlyEvolutionChart({
 
         <div className={`insight-card insight-${savingsCard.tone}`}>
           <span className="insight-icon" aria-hidden="true">
-            {savingsCard.icon}
+            <Icon name={savingsCard.icon} />
           </span>
           <div className="insight-body">
             <strong className="insight-title">{savingsCard.title}</strong>
@@ -156,8 +157,12 @@ export default function MonthlyEvolutionChart({
         </div>
 
         <div className="insight-card insight-neutral">
-          <span className="insight-icon" aria-hidden="true">
-            {topCategory?.icon || '🏷️'}
+          <span
+            className="insight-icon"
+            style={{ color: topCategory?.color || 'var(--color-accent-primary)' }}
+            aria-hidden="true"
+          >
+            <Icon name={topCategory?.icon || 'fa-tag'} />
           </span>
           <div className="insight-body">
             <strong className="insight-title">

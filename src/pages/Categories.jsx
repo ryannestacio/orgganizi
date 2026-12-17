@@ -3,11 +3,34 @@ import { useCategories } from '../hooks/useCategories';
 import Card from '../components/Card';
 import Input from '../components/Input';
 import Button from '../components/Button';
+import Icon from '../components/Icon';
 
-// Sugestões de ícones e cores harmônicas com a identidade visual quente para facilitar a escolha
+// Opções de ícones profissionais do Font Awesome 6 Free
 const ICON_OPTIONS = [
-  '🏷️', '🛒', '☕', '🍕', '🐾', '🎁', '✈️', '🏋️',
-  '💊', '📱', '💻', '🎬', '🛠️', '👶', '🌿', '💰',
+  'fa-tag',
+  'fa-cart-shopping',
+  'fa-mug-hot',
+  'fa-utensils',
+  'fa-house',
+  'fa-car',
+  'fa-gas-pump',
+  'fa-paw',
+  'fa-gift',
+  'fa-plane',
+  'fa-dumbbell',
+  'fa-heart-pulse',
+  'fa-pills',
+  'fa-mobile-screen-button',
+  'fa-laptop',
+  'fa-wifi',
+  'fa-bolt',
+  'fa-clapperboard',
+  'fa-graduation-cap',
+  'fa-screwdriver-wrench',
+  'fa-baby',
+  'fa-shirt',
+  'fa-piggy-bank',
+  'fa-sack-dollar',
 ];
 
 const COLOR_OPTIONS = [
@@ -104,7 +127,7 @@ export default function Categories() {
               label="Nome da categoria"
               id="cat-name"
               type="text"
-              placeholder="Ex.: Pet, Viagens, Assinaturas, Investimentos..."
+              placeholder="Ex.: Internet, Pet, Viagens, Investimentos..."
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -122,9 +145,10 @@ export default function Categories() {
                   style={{
                     backgroundColor: `${selectedColor}20`,
                     borderColor: `${selectedColor}55`,
+                    color: selectedColor,
                   }}
                 >
-                  {selectedIcon}
+                  <Icon name={selectedIcon} />
                 </span>
                 <div className="category-card-info">
                   <strong>{name.trim() || 'Nome da Categoria'}</strong>
@@ -147,7 +171,7 @@ export default function Categories() {
                   onClick={() => setSelectedIcon(icon)}
                   aria-label={`Ícone ${icon}`}
                 >
-                  {icon}
+                  <Icon name={icon} />
                 </button>
               ))}
             </div>
@@ -173,7 +197,8 @@ export default function Categories() {
 
           <div className="category-form-submit">
             <Button type="submit" variant="primary" disabled={submitting}>
-              {submitting ? 'Criando...' : '+ Salvar Nova Categoria'}
+              <Icon name="fa-plus" />{' '}
+              {submitting ? 'Criando...' : 'Salvar Nova Categoria'}
             </Button>
           </div>
         </form>
@@ -206,9 +231,10 @@ export default function Categories() {
                   style={{
                     backgroundColor: `${cat.color}20`,
                     borderColor: `${cat.color}55`,
+                    color: cat.color,
                   }}
                 >
-                  {cat.icon}
+                  <Icon name={cat.icon} />
                 </span>
 
                 <div className="category-card-info">
@@ -240,7 +266,7 @@ export default function Categories() {
                       className="action-btn action-btn-danger"
                       onClick={() => setConfirmDeleteId(cat.id)}
                     >
-                      Excluir
+                      <Icon name="fa-trash-can" /> Excluir
                     </button>
                   )}
                 </div>
@@ -267,9 +293,10 @@ export default function Categories() {
                 style={{
                   backgroundColor: `${cat.color}20`,
                   borderColor: `${cat.color}55`,
+                  color: cat.color,
                 }}
               >
-                {cat.icon}
+                <Icon name={cat.icon} />
               </span>
 
               <div className="category-card-info">

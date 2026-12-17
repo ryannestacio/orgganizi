@@ -16,6 +16,7 @@ import Transactions from './pages/Transactions';
 import Categories from './pages/Categories';
 import Button from './components/Button';
 import Modal from './components/Modal';
+import Icon from './components/Icon';
 
 // Componente que protege rotas privadas, exibe AppBar com tema claro/escuro e privacidade, barra inferior mobile e modal rápido
 function ProtectedLayout({ children }) {
@@ -90,19 +91,19 @@ function ProtectedLayout({ children }) {
               end
               className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
             >
-              Visão Geral
+              <Icon name="fa-chart-pie" className="nav-item-icon" /> Visão Geral
             </NavLink>
             <NavLink
               to="/lancamentos"
               className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
             >
-              Lançamentos
+              <Icon name="fa-receipt" className="nav-item-icon" /> Lançamentos
             </NavLink>
             <NavLink
               to="/categorias"
               className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
             >
-              Categorias
+              <Icon name="fa-tags" className="nav-item-icon" /> Categorias
             </NavLink>
           </nav>
 
@@ -119,7 +120,7 @@ function ProtectedLayout({ children }) {
                   : 'Modo Claro ativo (clique para mudar para Escuro)'
               }
             >
-              <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
+              <Icon name={isDark ? 'fa-sun' : 'fa-moon'} />
               <span className="privacy-toggle-label">
                 {isDark ? 'Claro' : 'Escuro'}
               </span>
@@ -137,7 +138,7 @@ function ProtectedLayout({ children }) {
                   : 'Ocultar valores em R$ na tela'
               }
             >
-              <span aria-hidden="true">{privacyMode ? '🙈' : '👁️'}</span>
+              <Icon name={privacyMode ? 'fa-eye-slash' : 'fa-eye'} />
               <span className="privacy-toggle-label">
                 {privacyMode ? 'Mostrar' : 'Ocultar'}
               </span>
@@ -147,7 +148,8 @@ function ProtectedLayout({ children }) {
               {firstName}
             </span>
             <Button variant="ghost" onClick={logout} title="Sair da conta">
-              Sair
+              <Icon name="fa-right-from-bracket" />
+              <span className="privacy-toggle-label">Sair</span>
             </Button>
           </div>
         </div>
@@ -163,7 +165,7 @@ function ProtectedLayout({ children }) {
         aria-label="Adicionar novo lançamento"
         title="Adicionar novo lançamento"
       >
-        +
+        <Icon name="fa-plus" />
       </button>
 
       {/* Barra de Navegação Inferior Fixa no Celular (Bottom Tab Bar estilo App Nativo) */}
@@ -174,7 +176,7 @@ function ProtectedLayout({ children }) {
           className={({ isActive }) => `bottom-tab-item ${isActive ? 'active' : ''}`}
         >
           <span className="bottom-tab-icon" aria-hidden="true">
-            📊
+            <Icon name="fa-chart-pie" />
           </span>
           <span className="bottom-tab-label">Início</span>
         </NavLink>
@@ -184,7 +186,7 @@ function ProtectedLayout({ children }) {
           className={({ isActive }) => `bottom-tab-item ${isActive ? 'active' : ''}`}
         >
           <span className="bottom-tab-icon" aria-hidden="true">
-            📋
+            <Icon name="fa-receipt" />
           </span>
           <span className="bottom-tab-label">Extrato</span>
         </NavLink>
@@ -197,7 +199,7 @@ function ProtectedLayout({ children }) {
             onClick={() => setQuickModalOpen(true)}
             aria-label="Novo lançamento"
           >
-            +
+            <Icon name="fa-plus" />
           </button>
           <span className="bottom-tab-label add-label">Novo</span>
         </div>
@@ -207,7 +209,7 @@ function ProtectedLayout({ children }) {
           className={({ isActive }) => `bottom-tab-item ${isActive ? 'active' : ''}`}
         >
           <span className="bottom-tab-icon" aria-hidden="true">
-            🏷️
+            <Icon name="fa-tags" />
           </span>
           <span className="bottom-tab-label">Categorias</span>
         </NavLink>
@@ -218,7 +220,7 @@ function ProtectedLayout({ children }) {
           onClick={() => setPrivacyMode((prev) => !prev)}
         >
           <span className="bottom-tab-icon" aria-hidden="true">
-            {privacyMode ? '🙈' : '👁️'}
+            <Icon name={privacyMode ? 'fa-eye-slash' : 'fa-eye'} />
           </span>
           <span className="bottom-tab-label">
             {privacyMode ? 'Mostrar' : 'Ocultar'}

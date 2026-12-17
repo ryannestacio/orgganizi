@@ -3,6 +3,7 @@ import { formatCurrency } from '../utils/formatCurrency';
 import { formatDate } from '../utils/formatDate';
 import { getDaysFromToday } from '../hooks/useTransactions';
 import Button from './Button';
+import Icon from './Icon';
 
 // Exibe uma linha de lançamento com status (Pago/Pendente), botão de 1 clique "Dar baixa", editar e excluir
 export default function TransactionItem({
@@ -23,7 +24,7 @@ export default function TransactionItem({
   const isDueToday = isPending && diffDays === 0;
 
   const catName = category?.name || 'Outros';
-  const catIcon = category?.icon || '📦';
+  const catIcon = category?.icon || 'fa-box-open';
   const catColor = category?.color || '#C88A2B';
 
   async function handleConfirmDelete() {
@@ -51,7 +52,7 @@ export default function TransactionItem({
     if (!isPending) {
       return (
         <span className="status-pill status-pill-paid">
-          ✓ {isIncome ? 'Recebido' : 'Pago'}
+          <Icon name="fa-check" /> {isIncome ? 'Recebido' : 'Pago'}
         </span>
       );
     }
@@ -60,7 +61,8 @@ export default function TransactionItem({
       const daysLate = Math.abs(diffDays);
       return (
         <span className="status-pill status-pill-overdue">
-          ⚠️ Atrasado ({daysLate} {daysLate === 1 ? 'dia' : 'dias'})
+          <Icon name="fa-triangle-exclamation" /> Atrasado ({daysLate}{' '}
+          {daysLate === 1 ? 'dia' : 'dias'})
         </span>
       );
     }
@@ -68,7 +70,7 @@ export default function TransactionItem({
     if (isDueToday) {
       return (
         <span className="status-pill status-pill-today">
-          ⏰ Vence hoje!
+          <Icon name="fa-bell" /> Vence hoje!
         </span>
       );
     }
@@ -76,14 +78,15 @@ export default function TransactionItem({
     if (diffDays > 0 && diffDays <= 7) {
       return (
         <span className="status-pill status-pill-soon">
-          ⏳ Vence em {diffDays} {diffDays === 1 ? 'dia' : 'dias'}
+          <Icon name="fa-clock" /> Vence em {diffDays}{' '}
+          {diffDays === 1 ? 'dia' : 'dias'}
         </span>
       );
     }
 
     return (
       <span className="status-pill status-pill-pending">
-        ⏳ {isIncome ? 'A receber' : 'A pagar'}
+        <Icon name="fa-clock" /> {isIncome ? 'A receber' : 'A pagar'}
       </span>
     );
   }
@@ -100,10 +103,11 @@ export default function TransactionItem({
           style={{
             backgroundColor: `${catColor}18`,
             borderColor: `${catColor}55`,
+            color: catColor,
           }}
           aria-hidden="true"
         >
-          {catIcon}
+          <Icon name={catIcon} />
         </div>
 
         <div className="transaction-info">
@@ -112,11 +116,14 @@ export default function TransactionItem({
               {transaction.description}
             </strong>
             {transaction.recurrenceType === 'fixed' && (
-              <span className="recurrence-badge">🔄 Fixa</span>
+              <span className="recurrence-badge">
+                <Icon name="fa-rotate" /> Fixa
+              </span>
             )}
             {transaction.recurrenceType === 'installment' && (
               <span className="recurrence-badge installment">
-                💳 Parcela {transaction.installmentIndex}/{transaction.installmentTotal}
+                <Icon name="fa-credit-card" /> Parcela{' '}
+                {transaction.installmentIndex}/{transaction.installmentTotal}
               </span>
             )}
             {renderStatusBadge()}
@@ -169,13 +176,18 @@ export default function TransactionItem({
                       : 'Voltar para pendente'
                   }
                 >
-                  {toggling
-                    ? '...'
-                    : isPending
-                    ? isIncome
-                      ? '✓ Marcar recebido'
-                      : '✓ Dar baixa'
-                    : 'Reabrir'}
+                  {toggling ? (
+                    '...'
+                  ) : isPending ? (
+                    <>
+                      <Icon name="fa-check" />{' '}
+                      {isIncome ? 'Marcar recebido' : 'Dar baixa'}
+                    </>
+                  ) : (
+                    <>
+                      <Icon name="fa-rotate-left" /> Reabrir
+                    </>
+                  )}
                 </button>
               )}
 
@@ -186,7 +198,7 @@ export default function TransactionItem({
                   onClick={() => onEdit(transaction)}
                   title="Editar lançamento"
                 >
-                  Editar
+                  <Icon name="fa-pen" /> Editar
                 </button>
               )}
               {onDelete && (
@@ -196,7 +208,7 @@ export default function TransactionItem({
                   onClick={() => setConfirmingDelete(true)}
                   title="Excluir lançamento"
                 >
-                  Excluir
+                  <Icon name="fa-trash-can" /> Excluir
                 </button>
               )}
             </>

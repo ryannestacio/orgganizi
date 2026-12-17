@@ -215,6 +215,14 @@ a {
   transition: all var(--transition-fast);
   text-align: center;
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.nav-item-icon {
+  font-size: 0.88rem;
 }
 
 .nav-item:hover {
@@ -632,7 +640,7 @@ a {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-hover));
   color: var(--color-text-inverse);
-  font-size: 2rem;
+  font-size: 1.45rem;
   font-weight: 600;
   line-height: 1;
   display: inline-flex;
@@ -718,7 +726,7 @@ a {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-hover));
   color: var(--color-text-inverse);
-  font-size: 1.85rem;
+  font-size: 1.35rem;
   font-weight: 600;
   line-height: 1;
   display: inline-flex;
@@ -1038,9 +1046,12 @@ a {
 .settle-btn {
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.3rem 0.65rem;
+  padding: 0.32rem 0.7rem;
   border-radius: var(--radius-full);
   transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .settle-btn-pending {
@@ -1157,8 +1168,11 @@ a {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--color-text-secondary);
-  padding: 0.2rem 0.45rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .action-btn:hover {
@@ -1228,6 +1242,9 @@ a {
   font-weight: 600;
   font-size: 0.9rem;
   transition: background-color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .month-nav-btn:hover {
@@ -1555,10 +1572,19 @@ a {
 }
 
 .insight-icon {
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   line-height: 1;
   flex-shrink: 0;
-  margin-top: 0.1rem;
+  margin-top: 0.15rem;
+  color: var(--color-accent-primary);
+}
+
+.insight-positive .insight-icon {
+  color: var(--color-income);
+}
+
+.insight-negative .insight-icon {
+  color: var(--color-expense);
 }
 
 .insight-body {
@@ -1643,7 +1669,8 @@ a {
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background-color: var(--color-bg-elevated);
-  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1652,11 +1679,13 @@ a {
 
 .icon-choice-btn:hover {
   background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
 }
 
 .icon-choice-btn.active {
   border-color: var(--color-accent-primary);
   background-color: var(--color-accent-light);
+  color: var(--color-accent-hover);
   box-shadow: 0 0 0 2px var(--color-accent-border);
   transform: translateY(-1px);
 }

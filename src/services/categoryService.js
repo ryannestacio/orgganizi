@@ -11,16 +11,16 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase';
 
-// As 8 categorias padrão exigidas pelo MVP
+// As 8 categorias padrão exigidas pelo MVP (usando ícones profissionais do Font Awesome)
 export const DEFAULT_CATEGORIES = [
-  { id: 'alimentacao', name: 'Alimentação', color: '#D97724', icon: '🍽️', isDefault: true },
-  { id: 'moradia', name: 'Moradia', color: '#8C5E3C', icon: '🏠', isDefault: true },
-  { id: 'transporte', name: 'Transporte', color: '#3B7A8C', icon: '🚗', isDefault: true },
-  { id: 'saude', name: 'Saúde', color: '#C04A3E', icon: '🩺', isDefault: true },
-  { id: 'lazer', name: 'Lazer', color: '#C88A2B', icon: '🎉', isDefault: true },
-  { id: 'educacao', name: 'Educação', color: '#5B6E99', icon: '📚', isDefault: true },
-  { id: 'contas', name: 'Contas', color: '#9E6B43', icon: '📄', isDefault: true },
-  { id: 'outros', name: 'Outros', color: '#7A7067', icon: '📦', isDefault: true },
+  { id: 'alimentacao', name: 'Alimentação', color: '#D97724', icon: 'fa-utensils', isDefault: true },
+  { id: 'moradia', name: 'Moradia', color: '#8C5E3C', icon: 'fa-house', isDefault: true },
+  { id: 'transporte', name: 'Transporte', color: '#3B7A8C', icon: 'fa-car', isDefault: true },
+  { id: 'saude', name: 'Saúde', color: '#C04A3E', icon: 'fa-heart-pulse', isDefault: true },
+  { id: 'lazer', name: 'Lazer', color: '#C88A2B', icon: 'fa-champagne-glasses', isDefault: true },
+  { id: 'educacao', name: 'Educação', color: '#5B6E99', icon: 'fa-graduation-cap', isDefault: true },
+  { id: 'contas', name: 'Contas', color: '#9E6B43', icon: 'fa-file-invoice-dollar', isDefault: true },
+  { id: 'outros', name: 'Outros', color: '#7A7067', icon: 'fa-box-open', isDefault: true },
 ];
 
 // Referência para a subcoleção users/{uid}/categories
@@ -79,7 +79,7 @@ export async function createCategory(uid, { name, color, icon }) {
     uid,
     name: trimmedName,
     color: color || '#C88A2B',
-    icon: icon || '🏷️',
+    icon: icon || 'fa-tag',
     isDefault: false,
     createdAt: serverTimestamp(),
   });

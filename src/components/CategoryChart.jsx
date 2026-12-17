@@ -7,6 +7,7 @@ import {
   Tooltip,
 } from 'recharts';
 import { formatCurrency } from '../utils/formatCurrency';
+import Icon from './Icon';
 
 // Gráfico de pizza elegante das despesas do mês agrupadas por categoria
 export default function CategoryChart({ transactions = [], categoryMap = {} }) {
@@ -32,7 +33,7 @@ export default function CategoryChart({ transactions = [], categoryMap = {} }) {
         const cat = categoryMap[catId] || {
           name: 'Outros',
           color: '#C88A2B',
-          icon: '📦',
+          icon: 'fa-box-open',
         };
         const percentage = Math.round((value / totalExpenses) * 100);
         return {
@@ -109,7 +110,9 @@ export default function CategoryChart({ transactions = [], categoryMap = {} }) {
                 style={{ backgroundColor: item.color }}
                 aria-hidden="true"
               />
-              <span className="legend-icon">{item.icon}</span>
+              <span className="legend-icon" style={{ color: item.color }}>
+                <Icon name={item.icon} />
+              </span>
               <span className="legend-name">{item.name}</span>
             </div>
 

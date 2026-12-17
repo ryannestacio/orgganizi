@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Button from './Button';
 import Input from './Input';
+import Icon from './Icon';
 import { PAYMENT_METHODS } from '../services/transactionService';
 import { formatCurrency, parseCurrencyInput } from '../utils/formatCurrency';
 import { toInputDateValue } from '../utils/formatDate';
@@ -157,7 +158,7 @@ export default function Modal({
             onClick={onClose}
             aria-label="Fechar janela"
           >
-            ✕
+            <Icon name="fa-xmark" />
           </button>
         </header>
 
@@ -173,7 +174,7 @@ export default function Modal({
                   }`}
                   onClick={() => setType('expense')}
                 >
-                  ↓ Despesa (Saída)
+                  <Icon name="fa-arrow-trend-down" /> Despesa (Saída)
                 </button>
                 <button
                   type="button"
@@ -182,7 +183,7 @@ export default function Modal({
                   }`}
                   onClick={() => setType('income')}
                 >
-                  ↑ Receita (Entrada)
+                  <Icon name="fa-arrow-trend-up" /> Receita (Entrada)
                 </button>
               </div>
 
@@ -201,7 +202,8 @@ export default function Modal({
                     }`}
                     onClick={() => setStatus('paid')}
                   >
-                    ✓ {type === 'income' ? 'Já recebido' : 'Já pago'}
+                    <Icon name="fa-circle-check" />{' '}
+                    {type === 'income' ? 'Já recebido' : 'Já pago'}
                   </button>
                   <button
                     type="button"
@@ -210,7 +212,8 @@ export default function Modal({
                     }`}
                     onClick={() => setStatus('pending')}
                   >
-                    ⏳ {type === 'income' ? 'A receber (Pendente)' : 'A pagar (Pendente)'}
+                    <Icon name="fa-clock" />{' '}
+                    {type === 'income' ? 'A receber (Pendente)' : 'A pagar (Pendente)'}
                   </button>
                 </div>
               </div>
@@ -287,7 +290,7 @@ export default function Modal({
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
-                      {cat.icon} {cat.name}
+                      {cat.name}
                     </option>
                   ))}
                 </Input>
@@ -328,7 +331,7 @@ export default function Modal({
                       }`}
                       onClick={() => handleSelectRepeatMode('fixed')}
                     >
-                      🔄 Fixo Mensal
+                      <Icon name="fa-rotate" /> Fixo Mensal
                     </button>
                     <button
                       type="button"
@@ -337,7 +340,7 @@ export default function Modal({
                       }`}
                       onClick={() => handleSelectRepeatMode('installment')}
                     >
-                      💳 Parcelado
+                      <Icon name="fa-credit-card" /> Parcelado
                     </button>
                   </div>
 

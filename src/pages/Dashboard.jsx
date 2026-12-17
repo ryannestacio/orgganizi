@@ -12,6 +12,7 @@ import CategoryChart from '../components/CategoryChart';
 import MonthlyEvolutionChart from '../components/MonthlyEvolutionChart';
 import TransactionItem from '../components/TransactionItem';
 import Modal from '../components/Modal';
+import Icon from '../components/Icon';
 
 export default function Dashboard() {
   const now = new Date();
@@ -86,7 +87,9 @@ export default function Dashboard() {
             <div className="due-alert-box due-alert-overdue">
               <header className="due-alert-header">
                 <div className="due-alert-title-group">
-                  <span className="due-alert-icon">⚠️</span>
+                  <span className="due-alert-icon text-expense">
+                    <Icon name="fa-triangle-exclamation" />
+                  </span>
                   <div>
                     <h2 className="due-alert-title">
                       Contas em atraso ({alerts.overdue.length})
@@ -105,8 +108,11 @@ export default function Dashboard() {
                   return (
                     <div key={item.id} className="due-alert-item">
                       <div className="due-alert-item-left">
-                        <span className="due-alert-cat-icon">
-                          {cat?.icon || '📦'}
+                        <span
+                          className="due-alert-cat-icon"
+                          style={{ color: cat?.color || 'var(--color-accent-primary)' }}
+                        >
+                          <Icon name={cat?.icon || 'fa-box-open'} />
                         </span>
                         <div>
                           <strong>{item.description}</strong>
@@ -134,7 +140,8 @@ export default function Dashboard() {
                           className="settle-btn settle-btn-pending"
                           onClick={() => toggleTransactionStatus(item)}
                         >
-                          ✓ {isIncome ? 'Marcar recebido' : 'Dar baixa'}
+                          <Icon name="fa-check" />{' '}
+                          {isIncome ? 'Marcar recebido' : 'Dar baixa'}
                         </button>
                       </div>
                     </div>
@@ -148,7 +155,12 @@ export default function Dashboard() {
             <div className="due-alert-box due-alert-soon">
               <header className="due-alert-header">
                 <div className="due-alert-title-group">
-                  <span className="due-alert-icon">⏰</span>
+                  <span
+                    className="due-alert-icon"
+                    style={{ color: 'var(--color-accent-primary)' }}
+                  >
+                    <Icon name="fa-clock" />
+                  </span>
                   <div>
                     <h2 className="due-alert-title">
                       Vencendo nos próximos 7 dias ({alerts.dueSoon.length})
@@ -167,8 +179,11 @@ export default function Dashboard() {
                   return (
                     <div key={item.id} className="due-alert-item">
                       <div className="due-alert-item-left">
-                        <span className="due-alert-cat-icon">
-                          {cat?.icon || '📦'}
+                        <span
+                          className="due-alert-cat-icon"
+                          style={{ color: cat?.color || 'var(--color-accent-primary)' }}
+                        >
+                          <Icon name={cat?.icon || 'fa-box-open'} />
                         </span>
                         <div>
                           <strong>{item.description}</strong>
@@ -196,7 +211,8 @@ export default function Dashboard() {
                           className="settle-btn settle-btn-pending"
                           onClick={() => toggleTransactionStatus(item)}
                         >
-                          ✓ {isIncome ? 'Marcar recebido' : 'Dar baixa'}
+                          <Icon name="fa-check" />{' '}
+                          {isIncome ? 'Marcar recebido' : 'Dar baixa'}
                         </button>
                       </div>
                     </div>
@@ -295,7 +311,7 @@ export default function Dashboard() {
 
         <Card
           title="Lançamentos do Mês"
-          subtitle="Clique em '✓ Dar baixa' para quitar uma conta pendente"
+          subtitle="Clique em 'Dar baixa' para quitar uma conta pendente"
           action={
             <div className="card-header-actions">
               {monthlyTransactions.length > 0 && (
@@ -310,11 +326,11 @@ export default function Dashboard() {
                   }
                   title="Baixar planilha Excel (CSV) deste mês"
                 >
-                  📥 Exportar Excel
+                  <Icon name="fa-file-csv" /> Exportar Excel
                 </Button>
               )}
               <Button variant="primary" onClick={handleOpenCreate}>
-                + Adicionar
+                <Icon name="fa-plus" /> Adicionar
               </Button>
             </div>
           }
@@ -329,7 +345,7 @@ export default function Dashboard() {
                 saldo atual e previsto.
               </p>
               <Button variant="primary" onClick={handleOpenCreate}>
-                + Novo lançamento
+                <Icon name="fa-plus" /> Novo lançamento
               </Button>
             </div>
           ) : (
@@ -349,7 +365,8 @@ export default function Dashboard() {
 
               <div className="dashboard-footer-link">
                 <Link to="/lancamentos" className="link-button">
-                  Ver todos os lançamentos e filtros ({monthlyTransactions.length}) →
+                  Ver todos os lançamentos e filtros ({monthlyTransactions.length}){' '}
+                  <Icon name="fa-arrow-right" />
                 </Link>
               </div>
             </>
