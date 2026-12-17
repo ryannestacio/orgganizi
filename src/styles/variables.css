@@ -4,6 +4,19 @@
   --color-bg-secondary: #F3ECE1;
   --color-bg-card: #FFFFFF;
   --color-bg-elevated: #FFFDF9;
+  --color-bg-bottom-bar: rgba(255, 253, 249, 0.96);
+  --color-bg-backdrop: rgba(44, 30, 22, 0.5);
+
+  /* Fundos sutis de estados especiais (pendentes / atrasados / parcelados) */
+  --color-pending-row-bg: #FFFDF7;
+  --color-overdue-row-bg: #FFF9F8;
+  --color-alert-overdue-bg: #FFF7F5;
+  --color-alert-soon-bg: #FFFDF6;
+  --color-installment-bg: #EEF3FA;
+  --color-installment-text: #3D5A80;
+  --color-installment-border: #CBD9EC;
+  --color-today-pill-bg: #FDE6B8;
+  --color-today-pill-text: #8F560A;
 
   /* Textos (tons de marrom escuro e café) */
   --color-text-primary: #2C1E16;
@@ -49,4 +62,56 @@
   /* Transições */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
+}
+
+/* Tema Escuro Quente e Elegante (Espresso / Carvão & Dourado Âmbar) */
+[data-theme='dark'] {
+  --color-bg-primary: #14100D;
+  --color-bg-secondary: #1E1813;
+  --color-bg-card: #241D17;
+  --color-bg-elevated: #2C231C;
+  --color-bg-bottom-bar: rgba(28, 22, 17, 0.94);
+  --color-bg-backdrop: rgba(8, 6, 4, 0.72);
+
+  /* Estados especiais adaptados para modo escuro */
+  --color-pending-row-bg: #2B2218;
+  --color-overdue-row-bg: #2E1D1B;
+  --color-alert-overdue-bg: #2A1917;
+  --color-alert-soon-bg: #292116;
+  --color-installment-bg: #1E2836;
+  --color-installment-text: #9AC0F0;
+  --color-installment-border: #2F4159;
+  --color-today-pill-bg: #4A3310;
+  --color-today-pill-text: #F7CA79;
+
+  /* Textos claros e confortáveis para leitura noturna */
+  --color-text-primary: #F5EDE3;
+  --color-text-secondary: #C4B3A3;
+  --color-text-muted: #8F7E6F;
+  --color-text-inverse: #FFFDF9;
+
+  /* Destaques dourados iluminados para alto contraste no fundo escuro */
+  --color-accent-primary: #D99B38;
+  --color-accent-hover: #EAB04E;
+  --color-accent-light: rgba(217, 155, 56, 0.16);
+  --color-accent-border: rgba(217, 155, 56, 0.36);
+
+  /* Cores financeiras ajustadas para legibilidade no escuro */
+  --color-income: #4CC38A;
+  --color-income-bg: rgba(76, 195, 138, 0.14);
+  --color-income-border: rgba(76, 195, 138, 0.34);
+
+  --color-expense: #F07568;
+  --color-expense-bg: rgba(240, 117, 104, 0.14);
+  --color-expense-border: rgba(240, 117, 104, 0.34);
+
+  /* Bordas discretas e quentes */
+  --color-border: #382E25;
+  --color-border-strong: #4D3F33;
+
+  /* Sombras profundas */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-fab: 0 8px 24px rgba(217, 155, 56, 0.32);
 }

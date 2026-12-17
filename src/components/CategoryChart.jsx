@@ -75,16 +75,24 @@ export default function CategoryChart({ transactions = [], categoryMap = {} }) {
               paddingAngle={3}
             >
               {chartData.map((entry) => (
-                <Cell key={entry.id} fill={entry.color} stroke="#FFFDF9" strokeWidth={2} />
+                <Cell
+                  key={entry.id}
+                  fill={entry.color}
+                  stroke="var(--color-bg-card)"
+                  strokeWidth={2}
+                />
               ))}
             </Pie>
             <Tooltip
               formatter={(value) => formatCurrency(value)}
+              itemStyle={{ color: 'var(--color-text-primary)', fontWeight: 600 }}
+              labelStyle={{ color: 'var(--color-text-primary)', fontWeight: 700 }}
               contentStyle={{
-                backgroundColor: '#FFFDF9',
-                border: '1px solid #E8DEC8',
+                backgroundColor: 'var(--color-bg-elevated)',
+                border: '1px solid var(--color-border)',
                 borderRadius: '10px',
-                boxShadow: '0 6px 20px rgba(44, 30, 22, 0.08)',
+                boxShadow: 'var(--shadow-md)',
+                color: 'var(--color-text-primary)',
               }}
             />
           </PieChart>

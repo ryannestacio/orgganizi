@@ -214,45 +214,52 @@ export default function MonthlyEvolutionChart({
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#E8DEC8"
+                  stroke="var(--color-border)"
                 />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#6E5A4C', fontSize: 13, fontWeight: 600 }}
+                  tick={{ fill: 'var(--color-text-secondary)', fontSize: 13, fontWeight: 600 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={formatCompactCurrency}
-                  tick={{ fill: '#9C8879', fontSize: 12 }}
+                  tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
                   width={68}
                 />
                 <Tooltip
+                  cursor={{ fill: 'var(--color-accent-light)' }}
                   formatter={(value, name) => [
                     formatCurrency(value),
                     name === 'income' ? 'Receitas' : 'Despesas',
                   ]}
-                  labelStyle={{ fontWeight: 700, color: '#2C1E16', marginBottom: 4 }}
+                  itemStyle={{ fontWeight: 600 }}
+                  labelStyle={{
+                    fontWeight: 700,
+                    color: 'var(--color-text-primary)',
+                    marginBottom: 4,
+                  }}
                   contentStyle={{
-                    backgroundColor: '#FFFDF9',
-                    border: '1px solid #E8DEC8',
+                    backgroundColor: 'var(--color-bg-elevated)',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '12px',
-                    boxShadow: '0 6px 20px rgba(44, 30, 22, 0.08)',
+                    boxShadow: 'var(--shadow-md)',
+                    color: 'var(--color-text-primary)',
                   }}
                 />
                 <Bar
                   dataKey="income"
                   name="income"
-                  fill="#2E7D5B"
+                  fill="var(--color-income)"
                   radius={[6, 6, 0, 0]}
                   maxBarSize={38}
                 />
                 <Bar
                   dataKey="expense"
                   name="expense"
-                  fill="#C04A3E"
+                  fill="var(--color-expense)"
                   radius={[6, 6, 0, 0]}
                   maxBarSize={38}
                 />

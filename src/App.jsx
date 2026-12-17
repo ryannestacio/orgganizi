@@ -7,6 +7,7 @@ import {
   Navigate,
 } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { useCategories } from './hooks/useCategories';
 import { createTransaction } from './services/transactionService';
 import Login from './pages/Login';
@@ -16,9 +17,10 @@ import Categories from './pages/Categories';
 import Button from './components/Button';
 import Modal from './components/Modal';
 
-// Componente que protege rotas privadas, exibe barra superior, modo privacidade, barra inferior mobile e modal rápido
+// Componente que protege rotas privadas, exibe AppBar com tema claro/escuro e privacidade, barra inferior mobile e modal rápido
 function ProtectedLayout({ children }) {
   const { user, loading, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const { categories } = useCategories();
   const [quickModalOpen, setQuickModalOpen] = useState(false);
 
@@ -105,6 +107,24 @@ function ProtectedLayout({ children }) {
           </nav>
 
           <div className="user-actions">
+            {/* Botão de Modo Escuro / Claro no AppBar */}
+            <button
+              type="button"
+              className="privacy-toggle-btn"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+              title={
+                isDark
+                  ? 'Modo Escuro ativo (clique para mudar para Claro)'
+                  : 'Modo Claro ativo (clique para mudar para Escuro)'
+              }
+            >
+              <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
+              <span className="privacy-toggle-label">
+                {isDark ? 'Claro' : 'Escuro'}
+              </span>
+            </button>
+
             {/* Botão de Modo Privacidade (Olhinho) para esconder/mostrar valores */}
             <button
               type="button"
@@ -218,37 +238,39 @@ function ProtectedLayout({ children }) {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route
-            path="/"
-            element={
-              <ProtectedLayout>
-                <Dashboard />
-              </ProtectedLayout>
-            }
-          />
-          <Route
-            path="/lancamentos"
-            element={
-              <ProtectedLayout>
-                <Transactions />
-              </ProtectedLayout>
-            }
-          />
-          <Route
-            path="/categorias"
-            element={
-              <ProtectedLayout>
-                <Categories />
-              </ProtectedLayout>
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route
+              path="/"
+              element={
+                <ProtectedLayout>
+                  <Dashboard />
+                </ProtectedLayout>
+              }
+            />
+            <Route
+              path="/lancamentos"
+              element={
+                <ProtectedLayout>
+                  <Transactions />
+                </ProtectedLayout>
+              }
+            />
+            <Route
+              path="/categorias"
+              element={
+                <ProtectedLayout>
+                  <Categories />
+                </ProtectedLayout>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

@@ -473,11 +473,19 @@ a {
   align-items: center;
   justify-content: center;
   padding: 1.5rem 1rem;
+  position: relative;
   background: radial-gradient(
     circle at top,
     var(--color-accent-light) 0%,
     var(--color-bg-primary) 55%
   );
+}
+
+.auth-theme-corner {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
 }
 
 .auth-container {
@@ -654,7 +662,7 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(255, 253, 249, 0.96);
+  background-color: var(--color-bg-bottom-bar);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--color-border);
   box-shadow: 0 -4px 20px rgba(44, 30, 22, 0.08);
@@ -734,7 +742,7 @@ a {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(44, 30, 22, 0.5);
+  background-color: var(--color-bg-backdrop);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: flex-end;
@@ -918,9 +926,9 @@ a {
 }
 
 .recurrence-badge.installment {
-  background-color: #EEF3FA;
-  color: #3D5A80;
-  border-color: #CBD9EC;
+  background-color: var(--color-installment-bg);
+  color: var(--color-installment-text);
+  border-color: var(--color-installment-border);
 }
 
 .modal-footer {
@@ -984,12 +992,12 @@ a {
 
 .transaction-item-pending {
   border-left: 4px solid var(--color-accent-primary);
-  background-color: #FFFDF7;
+  background-color: var(--color-pending-row-bg);
 }
 
 .transaction-item-overdue {
   border-left: 4px solid var(--color-expense);
-  background-color: #FFF9F8;
+  background-color: var(--color-overdue-row-bg);
 }
 
 /* Selos de Status (Pago, Pendente, Vence Hoje, Atrasado) */
@@ -1015,8 +1023,8 @@ a {
 }
 
 .status-pill-today {
-  background-color: #FDE6B8;
-  color: #8F560A;
+  background-color: var(--color-today-pill-bg);
+  color: var(--color-today-pill-text);
   border: 1px solid var(--color-accent-border);
 }
 
@@ -1320,13 +1328,13 @@ a {
 }
 
 .due-alert-overdue {
-  background-color: #FFF7F5;
+  background-color: var(--color-alert-overdue-bg);
   border: 1px solid var(--color-expense-border);
   border-left: 5px solid var(--color-expense);
 }
 
 .due-alert-soon {
-  background-color: #FFFDF6;
+  background-color: var(--color-alert-soon-bg);
   border: 1px solid var(--color-accent-border);
   border-left: 5px solid var(--color-accent-primary);
 }
