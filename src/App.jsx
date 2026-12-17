@@ -7,7 +7,7 @@ import {
   Navigate,
 } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { useCategories } from './hooks/useCategories';
 import { createTransaction } from './services/transactionService';
 import Login from './pages/Login';
@@ -17,11 +17,11 @@ import Categories from './pages/Categories';
 import Button from './components/Button';
 import Modal from './components/Modal';
 import Icon from './components/Icon';
+import ThemeSwitch from './components/ThemeSwitch';
 
 // Componente que protege rotas privadas, exibe AppBar com tema claro/escuro e privacidade, barra inferior mobile e modal rápido
 function ProtectedLayout({ children }) {
   const { user, loading, logout } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
   const { categories } = useCategories();
   const [quickModalOpen, setQuickModalOpen] = useState(false);
 
@@ -108,28 +108,13 @@ function ProtectedLayout({ children }) {
           </nav>
 
           <div className="user-actions">
-            {/* Botão de Modo Escuro / Claro no AppBar */}
-            <button
-              type="button"
-              className="privacy-toggle-btn"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
-              title={
-                isDark
-                  ? 'Modo Escuro ativo (clique para mudar para Claro)'
-                  : 'Modo Claro ativo (clique para mudar para Escuro)'
-              }
-            >
-              <Icon name={isDark ? 'fa-sun' : 'fa-moon'} />
-              <span className="privacy-toggle-label">
-                {isDark ? 'Claro' : 'Escuro'}
-              </span>
-            </button>
+            {/* Interruptor fixo Sol / Lua sem texto */}
+            <ThemeSwitch />
 
-            {/* Botão de Modo Privacidade (Olhinho) para esconder/mostrar valores */}
+            {/* Botão de Modo Privacidade (Olhinho) com tamanho fixo para não desalinhar o AppBar */}
             <button
               type="button"
-              className={`privacy-toggle-btn ${privacyMode ? 'active' : ''}`}
+              className={`appbar-icon-btn ${privacyMode ? 'active' : ''}`}
               onClick={() => setPrivacyMode((prev) => !prev)}
               aria-label={privacyMode ? 'Mostrar valores' : 'Ocultar valores'}
               title={
@@ -139,18 +124,22 @@ function ProtectedLayout({ children }) {
               }
             >
               <Icon name={privacyMode ? 'fa-eye-slash' : 'fa-eye'} />
-              <span className="privacy-toggle-label">
-                {privacyMode ? 'Mostrar' : 'Ocultar'}
-              </span>
             </button>
 
             <span className="user-greeting" title={user.email || ''}>
               {firstName}
             </span>
-            <Button variant="ghost" onClick={logout} title="Sair da conta">
+
+            <button
+              type="button"
+              className="appbar-logout-btn"
+              onClick={logout}
+              title="Sair da conta"
+              aria-label="Sair da conta"
+            >
               <Icon name="fa-right-from-bracket" />
-              <span className="privacy-toggle-label">Sair</span>
-            </Button>
+              <span className="logout-text">Sair</span>
+            </button>
           </div>
         </div>
       </header>

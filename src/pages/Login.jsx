@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import {
   loginWithEmail,
   registerWithEmail,
@@ -11,11 +10,10 @@ import {
 import Card from '../components/Card';
 import Input from '../components/Input';
 import Button from '../components/Button';
-import Icon from '../components/Icon';
+import ThemeSwitch from '../components/ThemeSwitch';
 
 export default function Login() {
   const { user, isFirebaseConfigured } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
   const [isRegistering, setIsRegistering] = useState(false);
 
   const [name, setName] = useState('');
@@ -68,16 +66,7 @@ export default function Login() {
   return (
     <div className="auth-page">
       <div className="auth-theme-corner">
-        <button
-          type="button"
-          className="privacy-toggle-btn"
-          onClick={toggleTheme}
-          aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
-          title={isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
-        >
-          <Icon name={isDark ? 'fa-sun' : 'fa-moon'} />
-          <span>{isDark ? 'Claro' : 'Escuro'}</span>
-        </button>
+        <ThemeSwitch />
       </div>
 
       <div className="auth-container">
