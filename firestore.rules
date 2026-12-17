@@ -2,34 +2,94 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Função auxiliar que verifica se o usuário está autenticado e é o dono dos dados
+    // Verifica se o usuário está autenticado e acessando apenas a própria árvore de dados
     function isOwner(userId) {
       return request.auth != null && request.auth.uid == userId;
     }
 
-    // Regras para a subcoleção de categorias do usuário
-    match /users/{userId}/categories/{categoryId} {
-      allow read, delete: if isOwner(userId);
-      allow create, update: if isOwner(userId)
-        && request.resource.data.uid == userId
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0;
+    // Validação estrita do esquema de Categoria (campos permitidos, tipos e tamanhos máximos)
+    function isValidCategory(data, userId) {
+      let allowedKeys = ['uid', 'name', 'color', 'icon', 'isDefault', 'createdAt', 'updatedAt'];
+      return data.keys().hasOnly(allowedKeys)
+        && data.uid == userId
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 40
+        && data.color is string
+        && data.color.size() > 0
+        && data.color.size() <= 20
+        && data.icon is string
+        && data.icon.size() > 0
+        && data.icon.size() <= 50
+        && data.isDefault is bool
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
     }
 
-    // Regras para a subcoleção de lançamentos (receitas e despesas) do usuário
+    // Validação estrita do esquema de Lançamento (campos permitidos, limites numéricos e tamanhos de texto)
+    function isValidTransaction(data, userId) {
+      let allowedKeys = [
+        'uid',
+        'type',
+        'status',
+        'amount',
+        'description',
+        'categoryId',
+        'date',
+        'paymentMethod',
+        'recurrenceType',
+        'recurrenceGroupId',
+        'installmentIndex',
+        'installmentTotal',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return data.keys().hasOnly(allowedKeys)
+        && data.uid == userId
+        && data.type in ['income', 'expense']
+        && (!('status' in data) || data.status in ['paid', 'pending'])
+        && data.amount is number
+        && data.amount > 0
+        && data.amount <= 100000000
+        && data.description is string
+        && data.description.size() > 0
+        && data.description.size() <= 140
+        && data.categoryId is string
+        && data.categoryId.size() > 0
+        && data.categoryId.size() <= 60
+        && data.date is timestamp
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 40))
+        && (!('recurrenceType' in data) || data.recurrenceType in ['single', 'fixed', 'installment'])
+        && (!('recurrenceGroupId' in data) || (data.recurrenceGroupId is string && data.recurrenceGroupId.size() <= 50))
+        && (!('installmentIndex' in data) || (data.installmentIndex is int && data.installmentIndex >= 1 && data.installmentIndex <= 60))
+        && (!('installmentTotal' in data) || (data.installmentTotal is int && data.installmentTotal >= 1 && data.installmentTotal <= 60))
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Subcoleção de categorias do usuário
+    match /users/{userId}/categories/{categoryId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidCategory(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.isDefault == resource.data.isDefault
+        && isValidCategory(request.resource.data, userId);
+      // Impede também que alguém apague as 8 categorias padrão do sistema via console
+      allow delete: if isOwner(userId) && resource.data.isDefault == false;
+    }
+
+    // Subcoleção de lançamentos (receitas e despesas) do usuário
     match /users/{userId}/transactions/{transactionId} {
       allow read, delete: if isOwner(userId);
-      allow create, update: if isOwner(userId)
-        && request.resource.data.uid == userId
-        && request.resource.data.type in ['income', 'expense']
-        && (!('status' in request.resource.data) || request.resource.data.status in ['paid', 'pending'])
-        && request.resource.data.amount is number
-        && request.resource.data.amount > 0
-        && request.resource.data.description is string
-        && request.resource.data.date is timestamp;
+      allow create: if isOwner(userId) && isValidTransaction(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && isValidTransaction(request.resource.data, userId);
     }
 
-    // Bloqueia qualquer outro acesso fora das rotas permitidas acima
+    // Bloqueia qualquer outro caminho fora das coleções autorizadas
     match /{document=**} {
       allow read, write: if false;
     }

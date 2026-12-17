@@ -82,21 +82,29 @@ export function subscribeToUserTransactions(uid, onUpdate, onError) {
   );
 }
 
-// Valida e normaliza os campos do lançamento garantindo que amount seja número e date seja Timestamp
+// Valida e normaliza os campos do lançamento garantindo limites seguros, amount numérico e date como Timestamp
 function normalizeTransactionPayload(uid, formData) {
   const numericAmount = parseCurrencyInput(formData.amount);
-  if (!numericAmount || numericAmount <= 0) {
+  if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
     throw new Error('Informe um valor maior que R$ 0,00.');
+  }
+  if (numericAmount > 100000000) {
+    throw new Error('O valor máximo permitido por lançamento é R$ 100.000.000,00.');
   }
 
   const trimmedDescription = (formData.description || '').trim();
   if (!trimmedDescription) {
     throw new Error('Digite uma descrição para o lançamento.');
   }
-
-  if (!formData.categoryId) {
-    throw new Error('Selecione uma categoria.');
+  if (trimmedDescription.length > 120) {
+    throw new Error('A descrição deve ter no máximo 120 caracteres.');
   }
+
+  if (!formData.categoryId || String(formData.categoryId).length > 60) {
+    throw new Error('Selecione uma categoria válida.');
+  }
+
+  const safePaymentMethod = String(formData.paymentMethod || '').slice(0, 40);
 
   const jsDate =
     formData.date instanceof Date
@@ -111,7 +119,7 @@ function normalizeTransactionPayload(uid, formData) {
     description: trimmedDescription,
     categoryId: formData.categoryId,
     date: Timestamp.fromDate(jsDate), // Sempre salvo como Timestamp do Firestore
-    paymentMethod: formData.paymentMethod || '',
+    paymentMethod: safePaymentMethod,
   };
 }
 

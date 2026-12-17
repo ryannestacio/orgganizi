@@ -127,6 +127,7 @@ export default function Categories() {
               label="Nome da categoria"
               id="cat-name"
               type="text"
+              maxLength={40}
               placeholder="Ex.: Internet, Pet, Viagens, Investimentos..."
               value={name}
               onChange={(e) => setName(e.target.value)}

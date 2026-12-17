@@ -74,6 +74,9 @@ export async function createCategory(uid, { name, color, icon }) {
 
   const trimmedName = name.trim();
   if (!trimmedName) throw new Error('Digite um nome para a categoria.');
+  if (trimmedName.length > 40) {
+    throw new Error('O nome da categoria deve ter no máximo 40 caracteres.');
+  }
 
   const docRef = await addDoc(getCategoriesRef(uid), {
     uid,

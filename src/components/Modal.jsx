@@ -265,6 +265,7 @@ export default function Modal({
                 label="Descrição"
                 id="tx-description"
                 type="text"
+                maxLength={120}
                 placeholder={
                   type === 'income'
                     ? 'Ex.: Salário, Aluguel recebido, Freelance...'
