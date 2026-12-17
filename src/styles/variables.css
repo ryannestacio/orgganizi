@@ -1,0 +1,52 @@
+:root {
+  /* Fundos acolhedores (tons de creme e areia clara) */
+  --color-bg-primary: #FAF6F0;
+  --color-bg-secondary: #F3ECE1;
+  --color-bg-card: #FFFFFF;
+  --color-bg-elevated: #FFFDF9;
+
+  /* Textos (tons de marrom escuro e café) */
+  --color-text-primary: #2C1E16;
+  --color-text-secondary: #6E5A4C;
+  --color-text-muted: #9C8879;
+  --color-text-inverse: #FFFDF9;
+
+  /* Destaques principais (dourado e âmbar) */
+  --color-accent-primary: #C88A2B;
+  --color-accent-hover: #AF751E;
+  --color-accent-light: #F7EBCD;
+  --color-accent-border: #E6CFA1;
+
+  /* Cores financeiras (verde discreto para receitas e vermelho suave para despesas) */
+  --color-income: #2E7D5B;
+  --color-income-bg: #E6F4ED;
+  --color-income-border: #B8DFCC;
+
+  --color-expense: #C04A3E;
+  --color-expense-bg: #FCECE9;
+  --color-expense-border: #F2C1BC;
+
+  /* Bordas e divisores */
+  --color-border: #E8DEC8;
+  --color-border-strong: #D5C4A8;
+
+  /* Sombras suaves e quentes */
+  --shadow-sm: 0 2px 8px rgba(44, 30, 22, 0.05);
+  --shadow-md: 0 6px 20px rgba(44, 30, 22, 0.08);
+  --shadow-lg: 0 12px 32px rgba(44, 30, 22, 0.14);
+  --shadow-fab: 0 8px 24px rgba(200, 138, 43, 0.38);
+
+  /* Cantos arredondados */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+
+  /* Tipografia */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+
+  /* Transições */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}

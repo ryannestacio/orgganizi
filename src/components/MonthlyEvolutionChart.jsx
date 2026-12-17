@@ -1,0 +1,266 @@
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+} from 'recharts';
+import { formatCurrency } from '../utils/formatCurrency';
+
+// Formata valores de forma compacta para o eixo vertical do gráfico (ex: R$ 2,5 mil)
+function formatCompactCurrency(value) {
+  const num = Number(value) || 0;
+  if (num >= 1000) {
+    return `R$ ${(num / 1000).toFixed(1).replace('.0', '').replace('.', ',')}k`;
+  }
+  return `R$ ${num}`;
+}
+
+export default function MonthlyEvolutionChart({
+  sixMonthSeries = [],
+  insights = {},
+  categoryMap = {},
+}) {
+  const hasAnyMovement = sixMonthSeries.some(
+    (m) => m.income > 0 || m.expense > 0
+  );
+
+  const topCategory = insights.topCategoryId
+    ? categoryMap[insights.topCategoryId]
+    : null;
+
+  // Monta os cartões de Insights Inteligentes em linguagem simples
+  function renderExpenseComparisonInsight() {
+    const { expenseDiffPercent, expenseDiffValue, previousMonth, currentMonth } =
+      insights;
+
+    if (!previousMonth || previousMonth.expense === 0) {
+      if (currentMonth?.expense > 0) {
+        return {
+          tone: 'neutral',
+          icon: '📊',
+          title: 'Primeiro mês na comparação',
+          text: `Você registrou ${formatCurrency(
+            currentMonth.expense
+          )} em despesas neste mês. No próximo mês compararemos a evolução automaticamente.`,
+        };
+      }
+      return {
+        tone: 'neutral',
+        icon: '📊',
+        title: 'Comparativo com o mês anterior',
+        text: 'Registre lançamentos para comparar se suas despesas subiram ou caíram.',
+      };
+    }
+
+    if (expenseDiffPercent < 0) {
+      return {
+        tone: 'positive',
+        icon: '📉',
+        title: `Suas despesas caíram ${Math.abs(expenseDiffPercent)}%`,
+        text: `Você gastou ${formatCurrency(
+          Math.abs(expenseDiffValue)
+        )} a menos em relação a ${previousMonth.label}. Excelente evolução!`,
+      };
+    }
+
+    if (expenseDiffPercent > 0) {
+      return {
+        tone: 'warning',
+        icon: '📈',
+        title: `Despesas subiram ${expenseDiffPercent}% vs. ${previousMonth.label}`,
+        text: `Aumento de ${formatCurrency(
+          expenseDiffValue
+        )} em relação ao mês passado (${formatCurrency(previousMonth.expense)}).`,
+      };
+    }
+
+    return {
+      tone: 'neutral',
+      icon: '⚖️',
+      title: 'Despesas estáveis',
+      text: `Seus gastos mantiveram o mesmo patamar de ${previousMonth.label}.`,
+    };
+  }
+
+  function renderSavingsInsight() {
+    const { savingsRate, currentMonth } = insights;
+
+    if (!currentMonth || currentMonth.income === 0) {
+      return {
+        tone: 'neutral',
+        icon: '🐷',
+        title: 'Taxa de economia do mês',
+        text: 'Adicione suas receitas do mês para descobrir quantos % da sua renda você está poupando.',
+      };
+    }
+
+    if (savingsRate > 0) {
+      const savedAmount = currentMonth.income - currentMonth.expense;
+      return {
+        tone: 'positive',
+        icon: '✨',
+        title: `Você economizou ${savingsRate}% da sua renda`,
+        text: `Sobraram ${formatCurrency(
+          savedAmount
+        )} das suas receitas deste mês.`,
+      };
+    }
+
+    if (savingsRate === 0) {
+      return {
+        tone: 'warning',
+        icon: '⚠️',
+        title: '100% da renda comprometida',
+        text: 'Suas despesas empataram exatamente com as receitas deste mês.',
+      };
+    }
+
+    return {
+      tone: 'negative',
+      icon: '🚨',
+      title: `Despesas superaram a renda em ${Math.abs(savingsRate)}%`,
+      text: `Faltaram ${formatCurrency(
+        Math.abs(currentMonth.balance)
+      )} para fechar o mês no azul.`,
+    };
+  }
+
+  const comparisonCard = renderExpenseComparisonInsight();
+  const savingsCard = renderSavingsInsight();
+
+  return (
+    <div className="evolution-section">
+      {/* Indicadores Inteligentes (Insights do Mês) */}
+      <div className="insights-grid">
+        <div className={`insight-card insight-${comparisonCard.tone}`}>
+          <span className="insight-icon" aria-hidden="true">
+            {comparisonCard.icon}
+          </span>
+          <div className="insight-body">
+            <strong className="insight-title">{comparisonCard.title}</strong>
+            <p className="insight-text">{comparisonCard.text}</p>
+          </div>
+        </div>
+
+        <div className={`insight-card insight-${savingsCard.tone}`}>
+          <span className="insight-icon" aria-hidden="true">
+            {savingsCard.icon}
+          </span>
+          <div className="insight-body">
+            <strong className="insight-title">{savingsCard.title}</strong>
+            <p className="insight-text">{savingsCard.text}</p>
+          </div>
+        </div>
+
+        <div className="insight-card insight-neutral">
+          <span className="insight-icon" aria-hidden="true">
+            {topCategory?.icon || '🏷️'}
+          </span>
+          <div className="insight-body">
+            <strong className="insight-title">
+              {topCategory
+                ? `Maior gasto: ${topCategory.name} (${insights.topCategoryShare}%)`
+                : 'Categoria de maior impacto'}
+            </strong>
+            <p className="insight-text">
+              {topCategory
+                ? `Representou ${formatCurrency(
+                    insights.topCategoryAmount
+                  )} das despesas deste mês.`
+                : 'Sem despesas registradas neste mês para destacar.'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Gráfico de Barras Comparativo dos Últimos 6 Meses */}
+      {!hasAnyMovement ? (
+        <div className="empty-state">
+          <p className="empty-state-title">Sem histórico nos últimos 6 meses</p>
+          <p className="empty-state-text">
+            Conforme você registrar receitas e despesas ao longo dos meses, este
+            gráfico mostrará sua evolução lado a lado.
+          </p>
+        </div>
+      ) : (
+        <div className="evolution-chart-wrapper">
+          <div className="evolution-legend-bar">
+            <span className="evolution-legend-item">
+              <span
+                className="legend-dot"
+                style={{ backgroundColor: 'var(--color-income)' }}
+              />
+              Receitas
+            </span>
+            <span className="evolution-legend-item">
+              <span
+                className="legend-dot"
+                style={{ backgroundColor: 'var(--color-expense)' }}
+              />
+              Despesas
+            </span>
+          </div>
+
+          <div className="evolution-chart-canvas">
+            <ResponsiveContainer width="100%" height={260}>
+              <BarChart
+                data={sixMonthSeries}
+                margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+                barGap={6}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="#E8DEC8"
+                />
+                <XAxis
+                  dataKey="label"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#6E5A4C', fontSize: 13, fontWeight: 600 }}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tickFormatter={formatCompactCurrency}
+                  tick={{ fill: '#9C8879', fontSize: 12 }}
+                  width={68}
+                />
+                <Tooltip
+                  formatter={(value, name) => [
+                    formatCurrency(value),
+                    name === 'income' ? 'Receitas' : 'Despesas',
+                  ]}
+                  labelStyle={{ fontWeight: 700, color: '#2C1E16', marginBottom: 4 }}
+                  contentStyle={{
+                    backgroundColor: '#FFFDF9',
+                    border: '1px solid #E8DEC8',
+                    borderRadius: '12px',
+                    boxShadow: '0 6px 20px rgba(44, 30, 22, 0.08)',
+                  }}
+                />
+                <Bar
+                  dataKey="income"
+                  name="income"
+                  fill="#2E7D5B"
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={38}
+                />
+                <Bar
+                  dataKey="expense"
+                  name="expense"
+                  fill="#C04A3E"
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={38}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

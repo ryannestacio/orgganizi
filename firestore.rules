@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Função auxiliar que verifica se o usuário está autenticado e é o dono dos dados
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Regras para a subcoleção de categorias do usuário
+    match /users/{userId}/categories/{categoryId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0;
+    }
+
+    // Regras para a subcoleção de lançamentos (receitas e despesas) do usuário
+    match /users/{userId}/transactions/{transactionId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.type in ['income', 'expense']
+        && (!('status' in request.resource.data) || request.resource.data.status in ['paid', 'pending'])
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.description is string
+        && request.resource.data.date is timestamp;
+    }
+
+    // Bloqueia qualquer outro acesso fora das rotas permitidas acima
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
