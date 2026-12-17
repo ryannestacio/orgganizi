@@ -682,6 +682,105 @@ a {
   gap: 1rem;
 }
 
+.auth-reset-header {
+  margin-bottom: 1.15rem;
+}
+
+.password-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.forgot-password-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-accent-hover);
+}
+
+.forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input {
+  padding-right: 2.6rem;
+}
+
+.password-eye-btn {
+  position: absolute;
+  right: 0.65rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.password-eye-btn:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+}
+
+/* Banner discreto de verificação de e-mail */
+.verify-email-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-light);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-text-primary);
+  font-size: 0.86rem;
+  flex-wrap: wrap;
+}
+
+.verify-email-text {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.verify-email-text i {
+  color: var(--color-accent-hover);
+  font-size: 1rem;
+}
+
+.verify-email-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.verify-dismiss-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.verify-dismiss-btn:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
 .auth-divider {
   display: flex;
   align-items: center;

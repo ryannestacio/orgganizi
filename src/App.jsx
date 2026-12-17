@@ -10,6 +10,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { useCategories } from './hooks/useCategories';
 import { createTransaction } from './services/transactionService';
+import { resendVerificationEmail } from './services/authService';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
@@ -24,6 +25,8 @@ function ProtectedLayout({ children }) {
   const { user, loading, logout } = useAuth();
   const { categories } = useCategories();
   const [quickModalOpen, setQuickModalOpen] = useState(false);
+  const [verificationSent, setVerificationSent] = useState(false);
+  const [verificationDismissed, setVerificationDismissed] = useState(false);
 
   // Modo Privacidade (Olhinho): salva preferência no navegador para ocultar valores (R$ ••••)
   const [privacyMode, setPrivacyMode] = useState(() => {
@@ -68,6 +71,21 @@ function ProtectedLayout({ children }) {
   async function handleQuickSaveTransaction(formData) {
     await createTransaction(user.uid, formData);
   }
+
+  async function handleResendVerification() {
+    try {
+      await resendVerificationEmail(user);
+      setVerificationSent(true);
+    } catch (err) {
+      console.warn('Erro ao reenviar verificação:', err);
+    }
+  }
+
+  const isPasswordProvider = user.providerData?.some(
+    (p) => p.providerId === 'password'
+  );
+  const showVerifyBanner =
+    isPasswordProvider && !user.emailVerified && !verificationDismissed;
 
   return (
     <div className={`app-shell ${privacyMode ? 'privacy-mode' : ''}`}>
@@ -144,7 +162,40 @@ function ProtectedLayout({ children }) {
         </div>
       </header>
 
-      <main className="main-container">{children}</main>
+      <main className="main-container">
+        {showVerifyBanner && (
+          <div className="verify-email-banner" role="status">
+            <div className="verify-email-text">
+              <Icon name="fa-envelope-circle-check" />
+              <span>
+                {verificationSent
+                  ? 'Link de confirmação reenviado! Verifique sua caixa de entrada e spam.'
+                  : 'Confirme seu endereço de e-mail pelo link que enviamos para proteger sua conta.'}
+              </span>
+            </div>
+            <div className="verify-email-actions">
+              {!verificationSent && (
+                <button
+                  type="button"
+                  className="link-button"
+                  onClick={handleResendVerification}
+                >
+                  Reenviar e-mail
+                </button>
+              )}
+              <button
+                type="button"
+                className="verify-dismiss-btn"
+                onClick={() => setVerificationDismissed(true)}
+                aria-label="Fechar aviso"
+              >
+                <Icon name="fa-xmark" />
+              </button>
+            </div>
+          </div>
+        )}
+        {children}
+      </main>
 
       {/* Botão flutuante "+" no Desktop */}
       <button

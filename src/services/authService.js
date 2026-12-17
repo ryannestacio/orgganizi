@@ -4,11 +4,14 @@ import {
   signInWithPopup,
   signOut,
   updateProfile,
+  sendPasswordResetEmail,
+  sendEmailVerification,
 } from 'firebase/auth';
 import { auth, googleProvider } from './firebase';
 import { ensureDefaultCategories } from './categoryService';
 
-// Traduz códigos de erro do Firebase Auth para mensagens claras em português
+// Traduz códigos de erro do Firebase Auth para mensagens claras e seguras em português
+// (sem revelar se um e-mail específico existe ou não no banco — proteção contra enumeração)
 export function getFriendlyAuthError(error) {
   const code = error?.code || '';
 
@@ -18,17 +21,19 @@ export function getFriendlyAuthError(error) {
     case 'auth/user-not-found':
       return 'E-mail ou senha incorretos. Confira os dados e tente novamente.';
     case 'auth/email-already-in-use':
-      return 'Este e-mail já está cadastrado. Tente entrar com sua senha.';
+      return 'Este e-mail já está cadastrado. Tente entrar com sua senha ou recuperá-la.';
     case 'auth/weak-password':
-      return 'A senha precisa ter pelo menos 6 caracteres.';
+      return 'Escolha uma senha mais forte (mínimo de 8 caracteres com letras e números).';
     case 'auth/invalid-email':
       return 'Digite um endereço de e-mail válido.';
+    case 'auth/missing-email':
+      return 'Informe seu endereço de e-mail para continuar.';
     case 'auth/popup-closed-by-user':
       return 'A janela de login com Google foi fechada antes de concluir.';
     case 'auth/operation-not-allowed':
       return 'Este método de login ainda não foi ativado no Firebase Console (Authentication > Sign-in method).';
     case 'auth/too-many-requests':
-      return 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.';
+      return 'Muitas tentativas seguidas. Por segurança, aguarde alguns minutos e tente novamente.';
     case 'auth/network-request-failed':
       return 'Sem conexão com a internet. Verifique sua rede.';
     default:
@@ -36,22 +41,46 @@ export function getFriendlyAuthError(error) {
   }
 }
 
-// Cadastro com e-mail, senha e nome opcional, já criando as categorias padrão
+// Valida política de senha forte no cadastro (mínimo 8 caracteres, com pelo menos 1 letra e 1 número)
+export function validateStrongPassword(password) {
+  if (!password || password.length < 8) {
+    return 'A senha deve ter pelo menos 8 caracteres.';
+  }
+  if (!/[A-Za-zÀ-ÿ]/.test(password) || !/\d/.test(password)) {
+    return 'A senha deve conter pelo menos uma letra e um número.';
+  }
+  return '';
+}
+
+// Cadastro com e-mail, senha forte, envio de verificação de e-mail e categorias padrão
 export async function registerWithEmail(name, email, password) {
   if (!auth) {
     throw new Error('Configure o arquivo .env com as chaves do Firebase antes de continuar.');
   }
 
-  const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
-
-  if (name && name.trim()) {
-    await updateProfile(credential.user, { displayName: name.trim() });
+  const passwordIssue = validateStrongPassword(password);
+  if (passwordIssue) {
+    throw new Error(passwordIssue);
   }
 
-  // Semeia as 8 categorias padrão em segundo plano (sem travar o login se o Firestore ainda estiver conectando)
+  const cleanName = (name || '').trim().slice(0, 60);
+  const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+
+  if (cleanName) {
+    await updateProfile(credential.user, { displayName: cleanName });
+  }
+
+  // Envia e-mail oficial de verificação da conta em segundo plano
+  auth.languageCode = 'pt-BR';
+  sendEmailVerification(credential.user).catch((err) =>
+    console.warn('Aviso ao enviar e-mail de verificação:', err)
+  );
+
+  // Semeia as 8 categorias padrão em segundo plano
   ensureDefaultCategories(credential.user.uid).catch((err) =>
     console.warn('Aviso ao criar categorias iniciais:', err)
   );
+
   return credential.user;
 }
 
@@ -66,6 +95,30 @@ export async function loginWithEmail(email, password) {
     console.warn('Aviso ao verificar categorias iniciais:', err)
   );
   return credential.user;
+}
+
+// Envia link de redefinição de senha por e-mail ("Esqueci minha senha")
+export async function resetPasswordByEmail(email) {
+  if (!auth) {
+    throw new Error('Configure o arquivo .env com as chaves do Firebase antes de continuar.');
+  }
+
+  const trimmedEmail = (email || '').trim();
+  if (!trimmedEmail) {
+    const err = new Error('Informe seu e-mail.');
+    err.code = 'auth/missing-email';
+    throw err;
+  }
+
+  auth.languageCode = 'pt-BR';
+  await sendPasswordResetEmail(auth, trimmedEmail);
+}
+
+// Reenvia link de verificação de e-mail para o usuário autenticado
+export async function resendVerificationEmail(user) {
+  if (!auth || !user) return;
+  auth.languageCode = 'pt-BR';
+  await sendEmailVerification(user);
 }
 
 // Login com conta do Google
