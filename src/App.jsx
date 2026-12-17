@@ -12,6 +12,7 @@ import { useCategories } from './hooks/useCategories';
 import { createTransaction } from './services/transactionService';
 import { resendVerificationEmail } from './services/authService';
 import Login from './pages/Login';
+import AuthAction from './pages/AuthAction';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
 import Categories from './pages/Categories';
@@ -285,6 +286,7 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<Login />} />
+            <Route path="/acao-conta" element={<AuthAction />} />
             <Route
               path="/"
               element={

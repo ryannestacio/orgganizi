@@ -6,6 +6,9 @@ import {
   updateProfile,
   sendPasswordResetEmail,
   sendEmailVerification,
+  verifyPasswordResetCode,
+  confirmPasswordReset,
+  applyActionCode,
 } from 'firebase/auth';
 import { auth, googleProvider } from './firebase';
 import { ensureDefaultCategories } from './categoryService';
@@ -32,6 +35,9 @@ export function getFriendlyAuthError(error) {
       return 'A janela de login com Google foi fechada antes de concluir.';
     case 'auth/operation-not-allowed':
       return 'Este método de login ainda não foi ativado no Firebase Console (Authentication > Sign-in method).';
+    case 'auth/invalid-action-code':
+    case 'auth/expired-action-code':
+      return 'Este link de segurança expirou ou já foi utilizado. Solicite um novo link.';
     case 'auth/too-many-requests':
       return 'Muitas tentativas seguidas. Por segurança, aguarde alguns minutos e tente novamente.';
     case 'auth/network-request-failed':
@@ -70,9 +76,13 @@ export async function registerWithEmail(name, email, password) {
     await updateProfile(credential.user, { displayName: cleanName });
   }
 
-  // Envia e-mail oficial de verificação da conta em segundo plano
+  // Envia e-mail oficial de verificação apontando de volta para o próprio orgganizi
   auth.languageCode = 'pt-BR';
-  sendEmailVerification(credential.user).catch((err) =>
+  const actionCodeSettings = {
+    url: `${window.location.origin}/login`,
+    handleCodeInApp: false,
+  };
+  sendEmailVerification(credential.user, actionCodeSettings).catch((err) =>
     console.warn('Aviso ao enviar e-mail de verificação:', err)
   );
 
@@ -111,14 +121,22 @@ export async function resetPasswordByEmail(email) {
   }
 
   auth.languageCode = 'pt-BR';
-  await sendPasswordResetEmail(auth, trimmedEmail);
+  const actionCodeSettings = {
+    url: `${window.location.origin}/login`,
+    handleCodeInApp: false,
+  };
+  await sendPasswordResetEmail(auth, trimmedEmail, actionCodeSettings);
 }
 
 // Reenvia link de verificação de e-mail para o usuário autenticado
 export async function resendVerificationEmail(user) {
   if (!auth || !user) return;
   auth.languageCode = 'pt-BR';
-  await sendEmailVerification(user);
+  const actionCodeSettings = {
+    url: `${window.location.origin}/login`,
+    handleCodeInApp: false,
+  };
+  await sendEmailVerification(user, actionCodeSettings);
 }
 
 // Login com conta do Google
@@ -132,6 +150,28 @@ export async function loginWithGoogle() {
     console.warn('Aviso ao verificar categorias iniciais:', err)
   );
   return credential.user;
+}
+
+// Valida o código (oobCode) enviado por e-mail e retorna o e-mail da conta
+export async function checkPasswordResetCode(oobCode) {
+  if (!auth) throw new Error('Firebase não configurado.');
+  return verifyPasswordResetCode(auth, oobCode);
+}
+
+// Salva a nova senha escolhida pelo usuário usando o código do e-mail
+export async function completePasswordReset(oobCode, newPassword) {
+  if (!auth) throw new Error('Firebase não configurado.');
+  const passwordIssue = validateStrongPassword(newPassword);
+  if (passwordIssue) {
+    throw new Error(passwordIssue);
+  }
+  await confirmPasswordReset(auth, oobCode, newPassword);
+}
+
+// Confirma verificação de endereço de e-mail usando o código (oobCode)
+export async function completeEmailVerification(oobCode) {
+  if (!auth) throw new Error('Firebase não configurado.');
+  await applyActionCode(auth, oobCode);
 }
 
 // Encerra a sessão do usuário

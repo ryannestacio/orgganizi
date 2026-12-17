@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   loginWithEmail,
@@ -17,8 +17,21 @@ import ThemeSwitch from '../components/ThemeSwitch';
 
 export default function Login() {
   const { user, isFirebaseConfigured } = useAuth();
+  const [searchParams] = useSearchParams();
   // mode: 'login' | 'register' | 'reset'
   const [mode, setMode] = useState('login');
+
+  // Se chegar na URL com código de ação do e-mail (?mode=resetPassword&oobCode=...), redireciona para nossa tela personalizada
+  const actionMode = searchParams.get('mode');
+  const oobCode = searchParams.get('oobCode');
+  if (oobCode && (actionMode === 'resetPassword' || actionMode === 'verifyEmail')) {
+    return (
+      <Navigate
+        to={`/acao-conta?mode=${encodeURIComponent(actionMode)}&oobCode=${encodeURIComponent(oobCode)}`}
+        replace
+      />
+    );
+  }
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
