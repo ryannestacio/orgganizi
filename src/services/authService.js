@@ -76,13 +76,9 @@ export async function registerWithEmail(name, email, password) {
     await updateProfile(credential.user, { displayName: cleanName });
   }
 
-  // Envia e-mail oficial de verificação apontando de volta para o próprio orgganizi
+  // Envia e-mail oficial de verificação da conta em segundo plano
   auth.languageCode = 'pt-BR';
-  const actionCodeSettings = {
-    url: `${window.location.origin}/login`,
-    handleCodeInApp: false,
-  };
-  sendEmailVerification(credential.user, actionCodeSettings).catch((err) =>
+  sendEmailVerification(credential.user).catch((err) =>
     console.warn('Aviso ao enviar e-mail de verificação:', err)
   );
 
@@ -121,22 +117,14 @@ export async function resetPasswordByEmail(email) {
   }
 
   auth.languageCode = 'pt-BR';
-  const actionCodeSettings = {
-    url: `${window.location.origin}/login`,
-    handleCodeInApp: false,
-  };
-  await sendPasswordResetEmail(auth, trimmedEmail, actionCodeSettings);
+  await sendPasswordResetEmail(auth, trimmedEmail);
 }
 
 // Reenvia link de verificação de e-mail para o usuário autenticado
 export async function resendVerificationEmail(user) {
   if (!auth || !user) return;
   auth.languageCode = 'pt-BR';
-  const actionCodeSettings = {
-    url: `${window.location.origin}/login`,
-    handleCodeInApp: false,
-  };
-  await sendEmailVerification(user, actionCodeSettings);
+  await sendEmailVerification(user);
 }
 
 // Login com conta do Google
